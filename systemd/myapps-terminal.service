@@ -1,0 +1,12 @@
+[Unit]
+Description=Web terminal for the VPS (localhost:4004) - gives full shell access in the browser; start only when you need it
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ttyd --interface 127.0.0.1 --port 4004 --writable bash -l
+WorkingDirectory=/root
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

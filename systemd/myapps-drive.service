@@ -1,0 +1,13 @@
+[Unit]
+Description=Personal Drive clone (localhost:4001)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/apps
+ExecStart=/usr/bin/node /root/apps/drive/server.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

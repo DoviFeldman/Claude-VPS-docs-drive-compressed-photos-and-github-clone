@@ -1,0 +1,13 @@
+[Unit]
+Description=Personal Docs clone (localhost:4002)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/apps
+ExecStart=/usr/bin/node /root/apps/docs/server.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
